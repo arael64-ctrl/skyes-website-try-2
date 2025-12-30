@@ -1,0 +1,176 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { BookHeart, Image, HeartHandshake, Settings } from "lucide-react";
+import { motion } from "framer-motion";
+
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { BookHeart, Image, HeartHandshake, Settings, Lock } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function SharedJournal() {
+  const [password, setPassword] = useState("");
+  const [unlocked, setUnlocked] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-neutral-50 to-blue-50 text-neutral-900 p-6">
+      {!unlocked ? (
+        <div className="max-w-md mx-auto mt-32">
+          <Card className="rounded-2xl shadow-sm">
+            <CardContent className="p-6 text-center">
+              <Lock className="mx-auto mb-4" />
+              <h2 className="text-xl font-medium mb-2">Our Private Space</h2>
+              <p className="text-sm text-neutral-600 mb-4">
+                Just for us. Enter the shared password.
+              </p>
+              <Input
+                type="password"
+                placeholder="Shared password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="mb-4"
+              />
+              <Button className="transition-all hover:scale-[1.02]" onClick={() => setUnlocked(true)}>Enter</Button>
+            </CardContent>
+          </Card>
+        </div>
+      ) : (
+        <>
+          <header className="max-w-4xl mx-auto mb-10">
+            <h1 className="text-4xl font-semibold mb-2">Our Space</h1>
+            <p className="text-sm text-neutral-500">Built with love · AC & SW</p>
+            <p className="text-neutral-600">
+              Romantic, honest, and healing. A shared space for SW & AC to grow together.
+            </p>
+          </header>
+
+          <main className="max-w-4xl mx-auto">
+            <Tabs defaultValue="journal" className="w-full">
+              <TabsList className="grid grid-cols-7 mb-6">
+                <TabsTrigger value="journal">Journal</TabsTrigger>
+                <TabsTrigger value="checkin">Check-In</TabsTrigger>
+                <TabsTrigger value="memories">Memories</TabsTrigger>
+                <TabsTrigger value="resources">Resources</TabsTrigger>
+                <TabsTrigger value="appreciations">Appreciations</TabsTrigger>
+                <TabsTrigger value="repair">Repair</TabsTrigger>
+                <TabsTrigger value="milestones">Milestones</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="journal">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <BookHeart className="mb-3" />
+                    <h2 className="text-xl font-medium mb-2">Write to Each Other</h2>
+                    <p className="text-sm text-neutral-600 mb-4">
+                      Letters, reflections, or things you’re not ready to say out loud.
+                    </p>
+                    <Textarea placeholder="Write from the heart…" className="mb-4" />
+                    <Button className="transition-all hover:scale-[1.02]">Save Entry</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="checkin">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <HeartHandshake className="mb-3" />
+                    <h2 className="text-xl font-medium mb-4">Weekly Check-In</h2>
+                    <div className="space-y-4">
+                      <Textarea placeholder="How have you been feeling this week?" />
+                      <Textarea placeholder="Something you appreciated about us recently…" />
+                      <Textarea placeholder="Anything weighing on your heart?" />
+                    </div>
+                    <Button className="transition-all hover:scale-[1.02]" className="mt-4">Save Check-In</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="memories">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <Image className="mb-3" />
+                    <h2 className="text-xl font-medium mb-2">Shared Memories</h2>
+                    <p className="text-sm text-neutral-600 mb-4">
+                      Photos, captions, moments you don’t want to forget.
+                    </p>
+                    <Input type="file" className="mb-4" />
+                    <Textarea placeholder="Why this moment matters…" />
+                    <Button className="transition-all hover:scale-[1.02]" className="mt-4">Save Memory</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="resources">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <Settings className="mb-3" />
+                    <h2 className="text-xl font-medium mb-2">Growth Resources</h2>
+                    <p className="text-sm text-neutral-600 mb-4">
+                      Articles, prompts, or tools that help us love better.
+                    </p>
+                    <Textarea placeholder="Add a resource or note…" />
+                    <Button className="transition-all hover:scale-[1.02]" className="mt-4">Save Resource</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </main>
+
+                        <TabsContent value="appreciations">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <HeartHandshake className="mb-3" />
+                    <h2 className="text-xl font-medium mb-2">Things I Appreciate About You</h2>
+                    <p className="text-sm text-neutral-600 mb-4">
+                      Small truths, big feelings. Read these when you forget.
+                    </p>
+                    <Textarea placeholder="Today I appreciate you because…" />
+                    <Button className="transition-all hover:scale-[1.02]" className="mt-4">Save Appreciation</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="repair">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <HeartHandshake className="mb-3" />
+                    <h2 className="text-xl font-medium mb-4">When Things Feel Hard</h2>
+                    <div className="space-y-4">
+                      <Textarea placeholder="What am I feeling right now?" />
+                      <Textarea placeholder="What do I need you to understand?" />
+                      <Textarea placeholder="What I’m willing to take responsibility for…" />
+                      <Textarea placeholder="How we can reconnect…" />
+                    </div>
+                    <Button className="transition-all hover:scale-[1.02]" className="mt-4">Save Reflection</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="milestones">
+                <Card className="rounded-2xl">
+                  <CardContent className="p-6">
+                    <Image className="mb-3" />
+                    <h2 className="text-xl font-medium mb-2">Our Timeline</h2>
+                    <p className="text-sm text-neutral-600 mb-4">
+                      Moments that shaped us — big or small.
+                    </p>
+                    <Input placeholder="Milestone title (Trip, realization, anniversary…)" className="mb-3" />
+                    <Textarea placeholder="Why this moment mattered…" />
+                    <Button className="transition-all hover:scale-[1.02]" className="mt-4">Add to Timeline</Button>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+          <footer className="max-w-4xl mx-auto mt-16 text-center text-sm text-neutral-500">
+            <p className="mb-1">For SW 💚 & AC 💙</p>
+            Built with intention · Just for us
+          </footer>
+        </>
+      )}
+    </div>
+  );
+}
